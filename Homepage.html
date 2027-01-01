@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Palmer Riley's Project Portfolio</title>
+        <link rel="stylesheet" href="HomepageCSS.CSS">
+    </head>
+    <body>
+        <h1 class="neon-text">Palmer Riley's<br>Project Portfolio</h1>
+        <p>A collection of my projects and accomplishments.</p>
+        <div class="button-container">
+            <details class="dropdown">
+                <summary class="button">Sections</summary>
+                <div class="dropdown-menu">
+                    <a href="About_Me.html">About Me</a>
+                    <a href="Projects.html">Projects</a>
+                    <a href="Palmer_Riley_Resume.pdf" download>Download Resume</a>
+                </div>
+            </details>
+        </div>
+        <script>
+            document.addEventListener("click", (event) => {
+                document.querySelectorAll("details.dropdown[open]").forEach((dropdown) => {
+                    if (!dropdown.contains(event.target)) {
+                        dropdown.open = false;
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>

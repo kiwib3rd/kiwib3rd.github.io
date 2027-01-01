@@ -1,0 +1,130 @@
+:root {
+    --button-gap: 10px;
+    --button-width: 300px;
+}
+
+.outline {
+    outline: 2px solid rgb(99, 102, 241);
+    outline-offset: 4px;
+}
+
+body {
+    background-color: rgb(29, 30, 34);
+}
+
+p {
+    width: 400px;
+    margin: 0 auto;
+    text-align: center;
+    font-family: Garamond, serif;
+    font-weight: bold;
+    font-size: 17px;
+    color: rgb(176, 180, 189);
+}
+
+h1 {
+    width: 400px;
+    margin: 0 auto;
+    margin-top: 30px;
+    text-align: center;
+    font-family: Garamond, serif;
+    font-size: 30px;
+    color: rgb(245, 246, 248);
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: var(--button-gap);
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+.dropdown > summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown > summary::after {
+    display: inline-block;
+    margin-left: 10px;
+    border: 5px solid transparent;
+    border-top-color: currentColor;
+    content: "";
+    transform: translateY(3px);
+    transition: transform 160ms ease;
+}
+
+.dropdown[open] > summary::after {
+    transform: translateY(-2px) rotate(180deg);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(75% + 4px);
+    left: 0;
+    z-index: 1;
+    width: var(--button-width);
+    box-sizing: border-box;
+    padding: 6px;
+    background-color: rgb(37, 38, 45);
+    border: 1px solid rgb(75, 77, 91);
+    border-radius: 8px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 11px 12px;
+    color: rgb(245, 246, 248);
+    font-family: Garamond, serif;
+    font-weight: bold;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background-color 160ms ease;
+}
+
+.dropdown-menu a:hover,
+.dropdown-menu a:focus-visible {
+    background-color: rgb(75, 77, 120);
+}
+
+.button {
+    display: inline-block;
+    box-sizing: border-box;
+    width: var(--button-width);
+    font-size: 17px;
+    margin: 20px 0;
+    padding: 12px 16px;
+    text-align: center;
+    background: linear-gradient(135deg, rgb(99, 102, 241), rgb(79, 70, 229));
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    text-decoration: none;
+    color: rgb(245, 246, 248);
+    font-family: Garamond, serif;
+    font-weight: bold;
+}
+
+.button:hover,
+.button:focus-visible,
+.dropdown[open] > .button {
+    background: linear-gradient(135deg, rgb(129, 140, 248), rgb(99, 102, 241));
+    box-shadow: 0 7px 20px rgba(99, 102, 241, 0.4);
+    transform: translateY(-1px);
+}
+
+.neon-text {
+    color: rgb(245, 246, 248);
+    text-shadow:
+        0 0 5px rgba(255, 255, 255, 0.486),
+        0 0 15px rgba(0, 230, 230, 0.322),
+        0 0 30px rgba(0, 230, 230, 0.075);
+}
